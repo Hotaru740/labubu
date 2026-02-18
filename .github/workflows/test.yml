@@ -1,0 +1,39 @@
+name: Run Tests
+
+on:
+  push:
+    branches: [ '*' ]  # Запускать при пуше в любую ветку
+  pull_request:
+    branches: [ master, main ]  # Запускать при создании PR
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]  # Тестируем на нескольких версиях Node.js
+
+    steps:
+    - uses: actions/checkout@v3  # Клонируем репозиторий
+    
+    - name: Use Node.js ${{ matrix.node-version }}
+      uses: actions/setup-node@v3
+      with:
+        node-version: ${{ matrix.node-version }}
+        cache: 'npm'  # Кэшируем зависимости
+    
+    - name: Install dependencies
+      run: npm ci  # Чистая установка зависимостей из package-lock.json
+    
+    - name: Run tests
+      run: npm run test:run  # Запускаем тесты
+    
+    - name: Upload test results
+      if: always()  # Загружаем результаты даже если тесты упали
+      uses: actions/upload-artifact@v3
+      with:
+        name: test-results-${{ matrix.node-version }}
+        path: |
+          **/test-results.xml
+          **/coverage/
