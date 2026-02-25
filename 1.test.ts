@@ -111,7 +111,7 @@ describe('Задание 4: getStatusColor', () => {
   });
 });
 
-describe('Задание 5: StringFormatter', () => {
+describe('Задание 5: StringFormatter', () => { 
   describe('capitalizeFirst', () => {
     it('должен делать первую букву заглавной', () => {
       expect(capitalizeFirst('hello')).toBe('Hello');
