@@ -1,0 +1,14 @@
+node_modules/
+package-lock.json
+coverage/
+coverage.lcov
+*.log
+*.tsbuildinfo
+*.csv
+*.json
+!csvToJSON.ts
+!*.test.ts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
