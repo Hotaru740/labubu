@@ -1,0 +1,28 @@
+{
+  "name": "lab5",
+  "version": "1.0.0",
+  "description": "TypeScript query builder with type-safe pipeline",
+  "main": "dist/query.js",
+  "types": "dist/query.d.ts",
+  "scripts": {
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "build": "tsc",
+    "type-check": "tsc --noEmit"
+  },
+  "keywords": [
+    "typescript",
+    "query",
+    "type-safe"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^20.10.0",
+    "jest": "^30.4.2",
+    "ts-jest": "^29.4.9",
+    "typescript": "^5.9.3",
+    "vitest": "^1.0.0"
+  }
+}
